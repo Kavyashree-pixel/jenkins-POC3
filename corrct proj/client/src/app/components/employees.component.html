@@ -1,0 +1,70 @@
+<div class="page">
+  <h2>Employees</h2>
+
+  <div class="msg error" *ngIf="error">{{ error }}</div>
+  <div class="msg info"  *ngIf="info">{{ info }}</div>
+
+  <div class="toolbar">
+    <input [(ngModel)]="q" (ngModelChange)="applyFilter()" placeholder="Search by ID, name, email, dept…" />
+  </div>
+
+  <section class="grid">
+    <!-- List -->
+    <div class="card">
+      <div class="card-header">List</div>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:80px">ID</th>
+              <th style="width:180px">Name</th>
+              <th style="width:220px">Email</th>
+              <th style="width:100px">Dept</th>
+              <th style="width:140px">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of view">
+              <td>{{ e.id }}</td>
+              <td>{{ e.firstName }} {{ e.lastName }}</td>
+              <td>{{ e.email }}</td>
+              <td>{{ e.departmentId }}</td>
+              <td>
+                <button class="link" (click)="edit(e)">Edit</button>
+                <button class="link danger" (click)="remove(e.id)" [disabled]="!auth.hasAnyRole('ADMIN','HR')">Delete</button>
+              </td>
+            </tr>
+            <tr *ngIf="!loading && view.length === 0">
+              <td colspan="5" class="muted">No employees found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Add / Update -->
+    <div class="card">
+      <div class="card-header">Add / Update</div>
+      <div class="card-body">
+        <form #f="ngForm" (ngSubmit)="save(f)">
+          <div class="form-grid">
+            <input placeholder="ID (blank to create)" [(ngModel)]="m.id" name="id" />
+            <input placeholder="Dept ID" [(ngModel)]="m.departmentId" name="departmentId" />
+          </div>
+          <div class="form-grid">
+            <input placeholder="First name" [(ngModel)]="m.firstName" name="firstName" required />
+            <input placeholder="Last name"  [(ngModel)]="m.lastName"  name="lastName" required />
+          </div>
+          <div class="form-grid">
+            <input placeholder="Email" type="email" [(ngModel)]="m.email" name="email" required />
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px">
+            <button class="btn primary" [disabled]="!auth.hasAnyRole('ADMIN','HR') || f.invalid">Save</button>
+            <button class="btn" type="button" (click)="clear()">Clear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

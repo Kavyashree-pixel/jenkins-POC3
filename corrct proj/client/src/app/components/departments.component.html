@@ -1,0 +1,66 @@
+<div class="page">
+  <h2>Departments</h2>
+
+  <div class="msg error" *ngIf="error">{{ error }}</div>
+  <div class="msg info"  *ngIf="info">{{ info }}</div>
+
+  <div class="toolbar">
+    <input [(ngModel)]="q" (ngModelChange)="applyFilter()" placeholder="Search by ID, name, description…" />
+  </div>
+
+  <section class="grid">
+    <!-- List -->
+    <div class="card">
+      <div class="card-header">List</div>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:120px">ID</th>
+              <th style="width:220px">Department Name</th>
+              <th>Description</th>
+              <th style="width:140px">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of view">
+              <td>{{ d.id }}</td>
+              <td>{{ d.name }}</td>
+              <td>{{ d.description }}</td>
+              <td>
+                <button class="link" (click)="edit(d)">Edit</button>
+                <button class="link danger" (click)="remove(d.id)" [disabled]="!auth.hasAnyRole('ADMIN','HR')">Delete</button>
+              </td>
+            </tr>
+            <tr *ngIf="!loading && view.length === 0">
+              <td colspan="4" class="muted">No departments found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Add / Update -->
+    <div class="card">
+      <div class="card-header">Add / Update</div>
+      <div class="card-body">
+        <form #f="ngForm" (ngSubmit)="save(f)">
+         <div class="form-grid">
+            <input placeholder="ID" [(ngModel)]="m.id" name="id" />
+            <input placeholder="Department Name" [(ngModel)]="m.name" name="name" required />
+            <input placeholder="Description" [(ngModel)]="m.description" name="description" />
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px">
+            <button class="btn primary" [disabled]="!auth.hasAnyRole('ADMIN','HR') || f.invalid">Save</button>
+            <button class="btn" type="button" (click)="clear()">Clear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+
+

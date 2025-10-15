@@ -1,0 +1,31 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: ems
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/emsdb}
+  jackson:
+    serialization:
+      indent-output: true
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    org.springframework.security.web.access: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,mappings
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-please-change-me}
+    expiration-minutes: 120
+  cors:
+    allowed-origins: "http://localhost:4300"

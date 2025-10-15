@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "outDir": "./out-tsc/app", "types": [] },
+  "files": ["src/polyfills.ts", "src/main.ts", "src/app/app.routes.ts"],
+  "include": []
+}

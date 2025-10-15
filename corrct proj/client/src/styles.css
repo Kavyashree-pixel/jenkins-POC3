@@ -1,0 +1,19 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+}
+.topbar .brand-link { font-weight: 600; text-decoration: none; color: #222; }
+.topbar .links { display: flex; gap: 14px; }
+.topbar .links a { text-decoration: none; color: #444; }
+.topbar .links a.active { text-decoration: underline; }
+.topbar .right { display: flex; align-items: center; gap: 12px; }
+.btn-plain { border: 1px solid #ccc; background: #fff; padding: 4px 10px; border-radius: 4px; cursor: pointer; }
+.container { padding: 18px; }
+/* safety: kill list bullets anywhere in navs */
+nav ul { list-style: none; margin: 0; padding: 0; }
+
